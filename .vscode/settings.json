@@ -1,5 +1,6 @@
 {
     "terminal.integrated.env.windows": {
         "PYTHONPYCACHEPREFIX": "${workspaceFolder}/.cache/pycache"
-    }
+    },
+    "python.terminal.useEnvFile": true
 }
