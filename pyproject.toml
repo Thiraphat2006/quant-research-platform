@@ -1,0 +1,75 @@
+[project]
+name = "quant-research-platform"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Thiraphat2006", email = "thiraphaearth@gmail.com" }
+]
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "plotly>=7.2.0",
+    "streamlit>=1.68.0",
+    "vectorbt>=1.2.2",
+]
+
+[project.scripts]
+qrp = "qrp:main"
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "qrp"
+
+# ==========================================
+# 1. Ruff (จัดระเบียบโค้ด & ตรวจจับ Bug)
+# ==========================================
+[tool.ruff]
+cache-dir = ".cache/ruff"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "NPY", "PD"]
+ignore = [
+    "E501",
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+# ==========================================
+# 2. Mypy (ตรวจความถูกต้องของ Type Hints)
+# ==========================================
+[tool.mypy]
+cache_dir = ".cache/mypy"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true   
+ignore_missing_imports = true 
+
+# ==========================================
+# 3. Pytest & Coverage (การรัน Test)
+# ==========================================
+[tool.pytest.ini_options]
+cache_dir = ".cache/pytest"
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v --cov=src --cov-report=term-missing"
+
+[tool.coverage.run]
+data_file = ".cache/coverage/.coverage"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.170.37",
+    "ipykernel>=7.4.0",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+]
